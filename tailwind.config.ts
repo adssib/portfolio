@@ -20,6 +20,7 @@ const config: Config = {
       },
       fontFamily: {
         serif: ['"Instrument Serif"', "ui-serif", "Georgia", "serif"],
+        hand: ["Caveat", "cursive"],
         sans: ['"Instrument Sans Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
       },
       maxWidth: {

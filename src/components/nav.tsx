@@ -3,6 +3,7 @@ import Link from "next/link";
 import profile from "@/content/profile.json";
 import { asset } from "@/lib/asset";
 import { getPosts } from "@/lib/writing";
+import { ScrollProgress } from "@/components/page-extras";
 
 // Same order as the page. Links start with "/" so they also work from the blog pages.
 const sections = [
@@ -15,7 +16,8 @@ export function Nav() {
   // Writing only appears once there is something to read.
   const links = getPosts().length > 0 ? [...sections, { href: "/writing", label: "Writing" }] : sections;
   return (
-    <header className="fixed inset-x-0 top-0 z-40 bg-bg/80 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-40 bg-bg/70 backdrop-blur-md">
+      <ScrollProgress />
       <nav className="mx-auto flex h-[4.5rem] max-w-page items-center justify-between px-5 md:px-8 xl:px-12">
         <Link href="/" className="font-serif text-[1.75rem] leading-none tracking-tight">
           {profile.short}

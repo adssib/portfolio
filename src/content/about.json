@@ -57,15 +57,15 @@
       "period": "Oct 2026 — now",
       "logo": "/logos/rocketscience.png",
       "details": {
-        "context": "A self-hosted voice-agent platform built on open-source models.",
+        "context": "A self-hosted, Azure-hosted bilingual (French and English) voice-agent platform built on open-source models.",
         "areas": [
           "Voice agents",
           "Speech",
           "Fine-tuning"
         ],
         "did": [
-          "Built a self-hosted voice-agent platform with a cascaded speech-to-text → LLM → text-to-speech architecture on open-source models.",
-          "Fine-tuned the text-to-speech model with LoRA on the CommissionsQC dataset so it speaks Québec French."
+          "Built and deployed a self-hosted, Azure-hosted bilingual voice-agent platform supporting French and English, with a cascaded speech-to-text → LLM → text-to-speech architecture on open-source models.",
+          "Fine-tuned the text-to-speech model with LoRA, including training it to speak Québec French."
         ],
         "influence": [],
         "exposed": [
@@ -74,7 +74,8 @@
           "LoRA",
           "Open-source models",
           "Self-hosting",
-          "Québec French"
+          "Azure",
+          "Bilingual French/English"
         ]
       }
     },
@@ -160,6 +161,40 @@
           "Git"
         ]
       }
+    }
+  ],
+  "letter": [
+    "I'm a software engineering student at Concordia, graduating in April 2027, and I spend most of my time on AI systems: agents that act on real devices, models adapted to do one job well, and the infrastructure that keeps all of it running after the demo.",
+    "What I actually like is the moment something doesn't work. Finding out why, then fixing it so it stays fixed. A phone farm in six countries, 700K commits pulled out of a dead version control system, a voice agent that speaks Québec French: same habit every time.",
+    "Away from the screen it's bullet chess, ping pong, boxing, cooking, and weekends somewhere with a view. If any of that sounds like your kind of person, say hi."
+  ],
+  "letterHello": "Hey, I'm Adib.",
+  "askLabel": "Ask me about",
+  "ask": [
+    {
+      "q": "72 phones",
+      "a": "GameFarm began on a single phone. After I demoed it to Xsolla's CTO it grew to 72 Android devices across six countries, run with regional operators.",
+      "href": "/#work",
+      "cta": "See GameFarm"
+    },
+    {
+      "q": "700K commits",
+      "a": "I moved 20+ years of production code out of an end-of-life version control system into Git, with zero data loss and a 1.5 GB memory ceiling. I wrote about how.",
+      "href": "/writing/starteam-migration",
+      "cta": "Read the post"
+    },
+    {
+      "q": "Québec French",
+      "a": "I fine-tuned a text-to-speech model with LoRA so a self-hosted voice agent speaks Québec French, all on open-source models.",
+      "href": "/#experience",
+      "cta": "See the role"
+    },
+    {
+      "q": "Chess",
+      "a": "I peaked at 2000 on Lichess. I play 3+0 and 1+0 because I love flagging my opponents on time, on purpose. I like dragging them into deep, sharp, technical lines where every move has to be exact: a Sicilian as Black, the King's Gambit as White. Come lose a game to me.",
+      "href": "https://lichess.org/?user=AdibAkkari#friend",
+      "cta": "Challenge me",
+      "external": true
     }
   ]
 }

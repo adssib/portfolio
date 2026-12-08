@@ -16,7 +16,7 @@
     "5× faster agent decision loop",
     "72 Android devices · 6 countries",
     "Fine-tuned 8B vision-language model",
-    "Québec French voice agent",
+    "Bilingual French/English voice agent",
     "Kubernetes & CI at telecom scale",
     "RAG evals · MRR 0.795 → 0.858",
     "20+ years of code moved to Git"
@@ -26,5 +26,28 @@
   "links": {
     "github": "https://github.com/adssib",
     "linkedin": "https://linkedin.com/in/adib-akkari"
-  }
+  },
+  "now": "Right now I'm building cool things at Knolt.",
+  "stack": [
+    {
+      "src": "/photos/me.webp",
+      "alt": "Adib smiling in a winter parka",
+      "caption": "Third cup of tea, probably."
+    },
+    {
+      "src": "/photos/portrait.webp",
+      "alt": "Adib at a table in front of a lit Christmas tree",
+      "caption": "holiday-season me"
+    },
+    {
+      "src": "/photos/ericsson-outside.webp",
+      "alt": "Adib outside the Ericsson building",
+      "caption": "outside the office"
+    },
+    {
+      "src": "/photos/ericsson-backdrop.webp",
+      "alt": "Adib in front of an Ericsson backdrop",
+      "caption": "badge on"
+    }
+  ]
 }

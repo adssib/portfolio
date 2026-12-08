@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import work from "@/content/projects.json";
 import { asset } from "@/lib/asset";
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/reveal";
 import { Em, Section } from "@/components/section";
 
 type Link = { label: string; href: string };
@@ -121,6 +122,7 @@ function Visual({ p }: { p: Project }) {
 }
 
 export function Projects() {
+  const total = String(work.projects.length).padStart(2, "0");
   return (
     <Section id="work">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line/10 pb-8">
@@ -129,19 +131,16 @@ export function Projects() {
       </div>
 
       {work.projects.map((p, i) => (
-        <article
-          key={p.name}
-          className={cn(
-            "grid items-center gap-8 border-b border-line/10 py-12 md:gap-16",
-            // Visuals alternate sides, like a photo album
-            "md:grid-cols-2"
-          )}
-        >
-          <div className={cn(i % 2 === 1 && "md:order-2")}>
+        <Reveal key={p.name} as="article" className="group grid items-center gap-8 border-b border-line/10 py-14 md:grid-cols-2 md:gap-16">
+          <div className={cn("transition-transform duration-500 ease-out group-hover:-translate-y-1", i % 2 === 1 && "md:order-2")}>
             <Visual p={p} />
+            <p className="font-hand mt-4 -rotate-1 text-2xl text-accent">↑ {p.note}</p>
           </div>
           <div>
-            <p className="eyebrow">{p.eyebrow}</p>
+            <p className="font-serif text-2xl text-muted">
+              <span className="text-accent">{String(i + 1).padStart(2, "0")}</span> / {total}
+            </p>
+            <p className="eyebrow mt-4">{p.eyebrow}</p>
             <h3 className="mt-4 font-serif text-[clamp(2rem,3.5vw,3rem)] leading-none tracking-[-0.015em]">
               <Em text={p.name} />
             </h3>
@@ -159,7 +158,7 @@ export function Projects() {
             )}
             <Links links={p.links} />
           </div>
-        </article>
+        </Reveal>
       ))}
     </Section>
   );
