@@ -7,11 +7,13 @@ import { Services } from "@/components/services";
 import { WritingSection } from "@/components/writing-section";
 import { Outside } from "@/components/outside";
 import { Contact } from "@/components/contact";
+import { TabTitle } from "@/components/page-extras";
 
 export default function Home() {
   return (
     <>
       <Nav />
+      <TabTitle />
       <main id="main">
         <Hero />
         <About />

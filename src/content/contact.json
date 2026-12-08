@@ -25,5 +25,32 @@
       "value": "AdibAkkari",
       "href": "https://lichess.org/@/AdibAkkari"
     }
+  ],
+  "prompt": "What brings you here?",
+  "intents": [
+    {
+      "id": "hire",
+      "label": "I'm hiring",
+      "subject": "Applied AI role",
+      "hint": "Tell me about the team and what you're building."
+    },
+    {
+      "id": "consult",
+      "label": "A consulting project",
+      "subject": "Consulting project",
+      "hint": "What are you trying to get working? RAG, fine-tuning, or AI in a workflow?"
+    },
+    {
+      "id": "chess",
+      "label": "A game of bullet",
+      "subject": "Bullet chess?",
+      "hint": "Name a time, or just challenge me on Lichess."
+    },
+    {
+      "id": "hi",
+      "label": "Just saying hi",
+      "subject": "Hi Adib",
+      "hint": "No agenda needed. I like hearing from people."
+    }
   ]
 }

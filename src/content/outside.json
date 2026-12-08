@@ -4,21 +4,24 @@
   "photos": [
     {
       "src": "/photos/green-valley.webp",
-      "alt": "A forested limestone mountain above a winding valley road"
+      "alt": "A forested limestone mountain above a winding valley road",
+      "caption": "somewhere with a view"
     },
     {
       "src": "/photos/blue-hills.webp",
-      "alt": "Bright blue sky and clouds over green rolling hills"
+      "alt": "Bright blue sky and clouds over green rolling hills",
+      "caption": "blue sky, green hills"
     },
     {
       "src": "/photos/golden-sky.webp",
-      "alt": "Clouds lit peach and gold at sunset"
+      "alt": "Clouds lit peach and gold at sunset",
+      "caption": "golden hour"
     }
   ],
   "hobbies": [
     {
       "name": "Chess",
-      "text": "Bullet player. Peaked at 1957, so close to 2000 it hurts. Puzzles peaked at 2500+.",
+      "text": "Peaked at 2000 on Lichess. Puzzles peaked at 2500+. I play 3+0 and 1+0, and I flag people on purpose.",
       "link": {
         "label": "Play me on Lichess",
         "href": "https://lichess.org/@/AdibAkkari"
@@ -36,5 +39,36 @@
       "name": "Cooking",
       "text": "Where my creativity goes when it isn't going into code."
     }
-  ]
+  ],
+  "note": "what the weekends look like",
+  "repertoire": {
+    "label": "How I play chess",
+    "style": "I like throwing opponents into deep, technical, sharp variations where every move has to be precise.",
+    "lines": [
+      {
+        "when": "As White",
+        "what": "The King's Gambit, or something equally sharp."
+      },
+      {
+        "when": "Against 1.e4",
+        "what": "I play 1…c5: the Accelerated Dragon, or the …e6 variation."
+      },
+      {
+        "when": "Against the Caro-Kann",
+        "what": "As White, I play the Alien Gambit."
+      },
+      {
+        "when": "Against 1.d4",
+        "what": "The Dutch Defense or the King's Indian."
+      },
+      {
+        "when": "Time controls",
+        "what": "3+0 and 1+0. I love flagging my opponents on time, on purpose."
+      }
+    ],
+    "link": {
+      "label": "See my openings on Lichess",
+      "href": "https://lichess.org/insights/AdibAkkari/result/openingVariation/variant:bullet,blitz,rapid,classical,correspondence/color:white"
+    }
+  }
 }

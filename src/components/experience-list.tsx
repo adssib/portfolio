@@ -12,6 +12,7 @@ type Details = {
   did: string[];
   influence: { metric: string; label: string }[];
   exposed: string[];
+  photos?: { src: string; alt: string; caption: string }[];
 };
 
 export type Role = {
@@ -114,6 +115,24 @@ function RoleDetails({ details }: { details: Details }) {
   return (
     <div className="pb-6 md:pl-14">
       <p className="max-w-3xl font-serif text-lg italic leading-snug text-muted">{details.context}</p>
+
+      {details.photos && details.photos.length > 0 && (
+        <div className="mt-6 flex flex-wrap gap-6">
+          {details.photos.map((ph, i) => (
+            <figure
+              key={ph.src}
+              className={cn(
+                "w-44 rounded-md bg-surface p-2.5 pb-0 shadow-[0_24px_50px_-26px_rgba(0,0,0,0.6)] ring-1 ring-line/10 transition-transform duration-500 hover:rotate-0 hover:scale-[1.03] sm:w-52",
+                i % 2 === 0 ? "-rotate-2" : "rotate-2",
+                ph.src.includes("desk") && "w-72 sm:w-80"
+              )}
+            >
+              <img src={asset(ph.src)} alt={ph.alt} loading="lazy" className="w-full rounded-sm object-cover" />
+              <figcaption className="py-2.5 text-center font-hand text-xl text-muted">{ph.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
 
       <div
         role="tablist"

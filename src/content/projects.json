@@ -17,7 +17,8 @@
         }
       ],
       "visual": "devices",
-      "links": []
+      "links": [],
+      "note": "1 → 72 happened right after the CTO demo"
     },
     {
       "eyebrow": "Knolt · Founding AI Engineer · 2026 – now",
@@ -30,7 +31,8 @@
           "label": "knolt.ca",
           "href": "https://knolt.ca"
         }
-      ]
+      ],
+      "note": "an 8B model that decides what counts as an incident"
     },
     {
       "eyebrow": "patch-it · Co-founder · 2026 – now",
@@ -43,7 +45,8 @@
           "label": "patch-it.dev",
           "href": "https://patch-it.dev"
         }
-      ]
+      ],
+      "note": "a human always reviews the PR"
     },
     {
       "eyebrow": "Personal project · 2026",
@@ -74,7 +77,8 @@
           "label": "Code on GitHub",
           "href": "https://github.com/adssib/InfraChat"
         }
-      ]
+      ],
+      "note": "87 questions, and some of them are traps"
     }
   ],
   "moreTitle": "More projects",
