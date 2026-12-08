@@ -6,6 +6,7 @@ import "@fontsource-variable/instrument-sans";
 import "@fontsource-variable/instrument-sans/wght-italic.css";
 import "@fontsource/caveat/500.css";
 import "./globals.css";
+import { Analytics } from "@/components/analytics";
 
 const SITE_URL = "https://adssib.github.io/portfolio";
 const DESCRIPTION =
@@ -60,6 +61,7 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <Analytics />
         {children}
       </body>
     </html>

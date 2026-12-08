@@ -107,7 +107,9 @@ export function Contact() {
           <span className="text-accent">.</span>
         </span>
         <span className="font-hand text-2xl text-muted">you scrolled all the way down. thank you.</span>
-        <span className="text-sm text-muted">© {new Date().getFullYear()}</span>
+        <span className="text-sm text-muted">
+          <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/analytics-preferences/`} className="link mr-4">Analytics</a>© {new Date().getFullYear()}
+        </span>
       </div>
     </footer>
   );
