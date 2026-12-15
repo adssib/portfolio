@@ -1,15 +1,6 @@
 {
-  "eyebrow": "Reach me",
-  "title": "Let's build something *together.*",
-  "text": "Open to new-grad roles in applied AI and AI systems, the odd consulting project, and a game of bullet. I answer email fast.",
-  "cta": "Email me",
-  "cv": "View CV",
+  "text": "Open to new-grad roles in applied AI and AI systems, the odd consulting project, and a game of bullet.",
   "rows": [
-    {
-      "label": "Email",
-      "value": "adibakkari@gmail.com",
-      "href": "mailto:adibakkari@gmail.com"
-    },
     {
       "label": "LinkedIn",
       "value": "adib-akkari",
@@ -24,33 +15,6 @@
       "label": "Lichess",
       "value": "AdibAkkari",
       "href": "https://lichess.org/@/AdibAkkari"
-    }
-  ],
-  "prompt": "What brings you here?",
-  "intents": [
-    {
-      "id": "hire",
-      "label": "I'm hiring",
-      "subject": "Applied AI role",
-      "hint": "Tell me about the team and what you're building."
-    },
-    {
-      "id": "consult",
-      "label": "A consulting project",
-      "subject": "Consulting project",
-      "hint": "What are you trying to get working? RAG, fine-tuning, or AI in a workflow?"
-    },
-    {
-      "id": "chess",
-      "label": "A game of bullet",
-      "subject": "Bullet chess?",
-      "hint": "Name a time, or just challenge me on Lichess."
-    },
-    {
-      "id": "hi",
-      "label": "Just saying hi",
-      "subject": "Hi Adib",
-      "hint": "No agenda needed. I like hearing from people."
     }
   ]
 }

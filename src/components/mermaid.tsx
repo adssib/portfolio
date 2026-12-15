@@ -29,7 +29,7 @@ export function Mermaid({ chart }: { chart: string }) {
         startOnLoad: false,
         securityLevel: "strict",
         theme: "base",
-        fontFamily: '"Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif',
+        fontFamily: '"Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif',
         themeVariables: {
           background: bg,
           primaryColor: surface,
@@ -83,7 +83,7 @@ export function Mermaid({ chart }: { chart: string }) {
       role="img"
       aria-label="Diagram"
       // Diagrams may spill past the text column on wide screens, like a figure in a print layout
-      className="not-prose my-10 flex min-h-24 overflow-x-auto rounded-md bg-surface/60 p-5 ring-1 ring-line/10 xl:-mx-40 [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:shrink-0"
+      className="not-prose my-10 flex min-h-24 overflow-x-auto rounded-md bg-surface/60 p-5 ring-1 ring-line/10 [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:shrink-0"
     />
   );
 }

@@ -1,0 +1,41 @@
+name: CI
+
+# Lint and build every pull request, so changes are checked before they
+# reach master (where deploy.yml publishes them).
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run lint
+
+      - name: Build static export
+        run: npm run build
+        env:
+          BUILD_TARGET: static
+
+      # The built site, so a pull request can be looked at before it is merged
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: out
+          retention-days: 7
