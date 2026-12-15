@@ -50,7 +50,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
             </Link>
 
             <header className="mt-5 border-b border-line/15 pb-7">
-              <h1 className="max-w-[26ch] font-serif text-[1.75rem] font-semibold leading-[1.18] tracking-[-0.012em] md:text-[2.125rem]">
+              <h1 className="max-w-[34ch] font-serif text-[1.75rem] font-semibold leading-[1.18] tracking-[-0.012em] md:text-[2.125rem]">
                 {post.title}
               </h1>
               <p className="mt-2 text-[0.9375rem] text-muted">
