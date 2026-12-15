@@ -37,8 +37,8 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       <Nav />
       <main id="main">
         <Page>
-          <div className="pb-10 pt-12">
-            <Link href="/#work" className="link text-[0.90625rem] text-muted">
+          <div className="pb-10 pt-8 md:pt-12">
+            <Link href="/#work" className="link inline-block py-1 text-[0.90625rem] text-muted">
               ← All work
             </Link>
             <h1 className="mt-5 font-serif text-[1.75rem] font-semibold leading-[1.18] tracking-[-0.012em] md:text-[2.125rem]">{p.name}</h1>

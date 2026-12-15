@@ -17,7 +17,7 @@ export default function AnalyticsPreferencesPage() {
       <Nav />
       <main id="main">
         <Page>
-          <div className="pb-16 pt-16 md:pt-[4.5rem]">
+          <div className="pb-16 pt-10 md:pt-[4.5rem]">
             <h1 className="font-serif text-[1.75rem] font-semibold leading-[1.18] tracking-[-0.012em] md:text-[2.125rem]">Analytics preferences</h1>
             <p className="mt-3.5 max-w-[54ch]">
               Analytics are on unless your browser sends a privacy signal (Global Privacy Control or Do Not Track), in which case I honour it.
