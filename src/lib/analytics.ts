@@ -33,8 +33,15 @@ export function setExcluded(value: boolean) {
   } catch {}
 }
 
+/** The published site. Previews and local runs are served from other hosts and must not count. */
+const LIVE_HOST = "adssib.github.io";
+
+function onLiveSite(): boolean {
+  return typeof location !== "undefined" && location.hostname === LIVE_HOST;
+}
+
 export function analyticsOn(): boolean {
-  return !!config.goatcounterCode && !browserSaysNo() && !isExcluded();
+  return !!config.goatcounterCode && onLiveSite() && !browserSaysNo() && !isExcluded();
 }
 
 export const goatcounterCode = config.goatcounterCode;
