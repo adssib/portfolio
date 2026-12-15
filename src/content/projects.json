@@ -1,73 +1,90 @@
 {
-  "title": "Selected work",
-  "count": "Four systems I've built",
   "projects": [
     {
-      "eyebrow": "Xsolla · AI Developer Intern · 2026",
+      "slug": "gamefarm",
       "name": "GameFarm",
+      "org": "Xsolla",
+      "year": "2026",
+      "meta": "Xsolla · AI Developer Intern · Sep – Nov 2026",
+      "summary": "Phones that play mobile games on their own. I built the gameplay loop and the cloud setup, then took it from one phone to a fleet in six countries.",
       "text": "Real Android phones playing mobile games on their own, to collect market and monetization data. I built the gameplay loop and the GCP infrastructure from scratch, then scaled it from one phone to 72 across six countries.",
-      "metrics": [
-        {
-          "value": "10 s → 2 s",
-          "label": "per move"
-        },
-        {
-          "value": "1 → 72",
-          "label": "devices"
-        }
+      "image": {
+        "src": "/projects/gamefarm-rig.webp",
+        "alt": "A phone farm: two dozen smartphones standing in a rack, each wired to a controller board",
+        "caption": "An example phone farm, like the ones GameFarm ran on.",
+        "fit": "cover"
+      },
+      "did": [
+        "Built GameFarm's core gameplay loop and GCP infrastructure from scratch.",
+        "Replaced screenshot-to-LLM calls with a fast decision model, so each move takes 2 seconds instead of 10.",
+        "Demoed it to Xsolla's CTO, then scaled it from 1 to 72 Android devices across 6 countries, coordinating regional operators and writing the deployment docs for a full handoff.",
+        "Extended the device grid to support 3 new product initiatives: automated webshop generation, goal-oriented mobile QA and cross-region payment benchmarking, while mentoring intern teams."
       ],
-      "visual": "devices",
-      "links": [],
-      "note": "1 → 72 happened right after the CTO demo"
+      "workedWith": "Real Android device fleets, GCP, multi-region operations, fast decision models, mentoring, demos to leadership.",
+      "links": []
     },
     {
-      "eyebrow": "Knolt · Founding AI Engineer · 2026 – now",
+      "slug": "talos",
       "name": "Talos 1.1",
-      "text": "AI video security for bank branches. I fine-tuned an 8B Qwen vision-language model into Talos 1.1, the model that decides whether what a camera sees is an incident.",
-      "metrics": [],
-      "visual": "knolt",
+      "org": "Knolt",
+      "year": "2026",
+      "meta": "Knolt · Founding AI Engineer · 2026 – now",
+      "summary": "A vision model that watches bank-branch cameras and decides whether what it sees is an incident.",
+      "text": "AI video security for bank branches. I fine-tuned an 8B Qwen vision-language model into Talos 1.1, the model that decides whether what a camera sees is an incident. On Knolt's internal Security-Bench 1.3 it makes the correct incident call 83% of the time.",
+      "image": {
+        "src": "",
+        "alt": "",
+        "caption": "",
+        "fit": "none"
+      },
+      "did": [],
+      "workedWith": "",
       "links": [
         {
           "label": "knolt.ca",
           "href": "https://knolt.ca"
         }
-      ],
-      "note": "an 8B model that decides what counts as an incident"
+      ]
     },
     {
-      "eyebrow": "patch-it · Co-founder · 2026 – now",
+      "slug": "patch-it",
       "name": "patch-it",
+      "org": "Co-founder",
+      "year": "2026",
+      "meta": "Co-founder · 2026 – now",
+      "summary": "When a library you depend on changes, it finds the code that breaks and drafts the fix for a person to review.",
       "text": "When a third-party API, package or SDK changes, patch-it finds the code that breaks and drafts the pull request that fixes it, for a person to review. I lead product: the vision, the roadmap and the business model.",
-      "metrics": [],
-      "visual": "patch",
+      "image": {
+        "src": "",
+        "alt": "",
+        "caption": "",
+        "fit": "none"
+      },
+      "did": [],
+      "workedWith": "",
       "links": [
         {
           "label": "patch-it.dev",
           "href": "https://patch-it.dev"
         }
-      ],
-      "note": "a human always reviews the PR"
+      ]
     },
     {
-      "eyebrow": "Personal project · 2026",
+      "slug": "infrachat",
       "name": "InfraChat",
-      "text": "Cited Q&A over the Kubernetes and Docker docs, tested on 87 questions, including trap questions it should refuse to answer.",
-      "metrics": [
-        {
-          "value": "0.795 → 0.858",
-          "label": "MRR with hybrid search"
-        },
-        {
-          "value": "+6 ms",
-          "label": "latency cost"
-        }
-      ],
-      "visual": "image",
+      "org": "Personal",
+      "year": "2026",
+      "meta": "Personal project · 2026",
+      "summary": "Ask the Kubernetes and Docker docs a question and get an answer with its sources.",
+      "text": "Cited Q&A over the Kubernetes and Docker docs, tested on 87 questions, including trap questions it should refuse to answer. Hybrid search raised MRR from 0.795 to 0.858 for about 6 ms of extra latency.",
       "image": {
         "src": "/projects/infrachat-metrics.webp",
         "alt": "Bar chart of retrieval metrics for baseline, reranker, and hybrid search",
+        "caption": "Retrieval quality for the baseline, a reranker, and hybrid search.",
         "fit": "contain"
       },
+      "did": [],
+      "workedWith": "",
       "links": [
         {
           "label": "Try the demo",
@@ -77,11 +94,9 @@
           "label": "Code on GitHub",
           "href": "https://github.com/adssib/InfraChat"
         }
-      ],
-      "note": "87 questions, and some of them are traps"
+      ]
     }
   ],
-  "moreTitle": "More projects",
   "more": [
     {
       "name": "system-design-maker",

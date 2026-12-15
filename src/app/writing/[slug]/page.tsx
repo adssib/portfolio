@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 
-import { Nav } from "@/components/nav";
-import { Contact } from "@/components/contact";
 import { Mdx } from "@/components/mdx";
+import { Nav } from "@/components/nav";
+import { Page } from "@/components/row";
+import { SiteFooter } from "@/components/site-footer";
 import { Tags } from "@/components/tags";
 import { formatDate, getPost, getPosts } from "@/lib/writing";
 import { SITE_URL, shareImage } from "@/lib/share";
@@ -42,29 +42,30 @@ export default function PostPage({ params }: { params: { slug: string } }) {
   return (
     <>
       <Nav />
-      <main id="main" className="px-5 pb-24 pt-32 md:px-8 md:pt-40">
-        <article className="mx-auto max-w-4xl">
-          <Link href="/writing" className="link inline-flex items-center gap-1.5 text-sm text-muted">
-            <ArrowLeft className="h-4 w-4" aria-hidden />
-            All writing
-          </Link>
+      <main id="main">
+        <Page>
+          <article className="pb-20 pt-12">
+            <Link href="/writing" className="link text-[0.90625rem] text-muted">
+              ← All writing
+            </Link>
 
-          <header className="mt-10 border-b border-line/10 pb-10">
-            <p className="eyebrow">
-              <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.minutes} min read
-            </p>
-            <h1 className="mt-5 font-serif text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02] tracking-[-0.02em]">
-              {post.title}
-            </h1>
-            <Tags tags={post.tags} className="mt-6" />
-          </header>
+            <header className="mt-5 border-b border-line/15 pb-7">
+              <h1 className="max-w-[34ch] font-serif text-[1.75rem] font-semibold leading-[1.18] tracking-[-0.012em] md:text-[2.125rem]">
+                {post.title}
+              </h1>
+              <p className="mt-2 text-[0.9375rem] text-muted">
+                <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.minutes} min read
+              </p>
+              <Tags tags={post.tags} className="mt-1" />
+            </header>
 
-          <div className="prose prose-site mt-10 max-w-none">
-            <Mdx source={post.body} />
-          </div>
-        </article>
+            <div className="prose prose-site mt-8 max-w-none">
+              <Mdx source={post.body} />
+            </div>
+          </article>
+        </Page>
       </main>
-      <Contact />
+      <SiteFooter />
     </>
   );
 }

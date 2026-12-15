@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 // Self-hosted variable fonts via @fontsource (no CDN).
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
-import "@fontsource-variable/instrument-sans";
-import "@fontsource-variable/instrument-sans/wght-italic.css";
-import "@fontsource/caveat/500.css";
+import "@fontsource-variable/source-serif-4";
+import "@fontsource-variable/source-sans-3";
+import "@fontsource-variable/source-sans-3/wght-italic.css";
 import "./globals.css";
 import { Analytics } from "@/components/analytics";
 
@@ -55,9 +53,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="font-sans antialiased">
-        <noscript><style>{".reveal{opacity:1!important;transform:none!important}"}</style></noscript>
+    <html lang="en">
+      <body className="flex min-h-screen flex-col font-sans antialiased">
         <a href="#main" className="skip-link">
           Skip to content
         </a>

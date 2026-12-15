@@ -47,7 +47,7 @@ function remarkUnwrapImages() {
 }
 
 const prettyCode = {
-  theme: "github-dark-dimmed",
+  theme: "github-light",
   keepBackground: false,
 };
 
@@ -56,8 +56,8 @@ const prettyCode = {
 function Figure({ src, alt, title }: { src?: string; alt?: string; title?: string }) {
   return (
     <figure className="not-prose my-10">
-      <div className="overflow-hidden rounded-md bg-white p-3 ring-1 ring-line/10 sm:p-5">
-        <img src={asset(src ?? "")} alt={alt ?? ""} loading="lazy" className="mx-auto h-auto w-full max-w-4xl" />
+      <div className="overflow-hidden rounded-[3px] bg-white p-3 ring-1 ring-line/15 sm:p-5">
+        <img src={asset(src ?? "")} alt={alt ?? ""} loading="lazy" className="mx-auto h-auto w-full" />
       </div>
       {title && <figcaption className="mt-3 text-center text-sm text-muted">{title}</figcaption>}
     </figure>

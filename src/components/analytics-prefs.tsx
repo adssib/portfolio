@@ -15,8 +15,8 @@ export function AnalyticsPrefs() {
 
   const off = excluded || gpc;
   return (
-    <div className="mt-10">
-      <p aria-live="polite" className="rounded-2xl bg-surface/70 p-5 ring-1 ring-line/10">
+    <div className="mt-8">
+      <p aria-live="polite" className="max-w-[54ch] rounded border border-line/15 bg-surface px-4 py-3">
         {gpc
           ? "Your browser is sending a privacy preference, so analytics are off here no matter what this page says."
           : excluded
@@ -25,7 +25,7 @@ export function AnalyticsPrefs() {
               ? "Analytics are on in this browser."
               : "Analytics aren't switched on for this site yet, so nothing is being measured."}
       </p>
-      <div className="mt-6 flex flex-wrap gap-3">
+      <div className="mt-5 flex flex-wrap gap-3">
         <button
           type="button"
           onClick={() => {
@@ -33,7 +33,7 @@ export function AnalyticsPrefs() {
             setEx(true);
           }}
           disabled={excluded}
-          className="btn-ghost px-6 py-3 disabled:opacity-50"
+          className="btn"
         >
           Exclude this browser
         </button>
@@ -44,7 +44,7 @@ export function AnalyticsPrefs() {
             setEx(false);
           }}
           disabled={!excluded}
-          className="btn-primary px-6 py-3 disabled:opacity-50"
+          className="btn"
         >
           Allow analytics in this browser
         </button>

@@ -2,93 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Colours are pulled from Adib's own photos: dusk blue, golden-hour amber,
-   and the green of the valleys. Tokens are RGB triplets so Tailwind can apply
-   alpha (e.g. text-ink/70). Light is "afternoon", dark (default) is "dusk". */
+/* Paper and ink. Tokens are RGB triplets so Tailwind can apply alpha
+   (e.g. border-line/15). One light theme; there is no dark mode. */
 @layer base {
   :root {
-    --bg: 233 225 210;        /* #e9e1d2 sand paper: warm, clearly not white */
-    --surface: 241 234 221;   /* #f1eadd, cards sit just above the page */
-    --ink: 26 34 51;          /* #1a2233 evening-blue ink */
-    --muted: 88 94 108;       /* #585e6c */
-    --accent: 168 80 15;      /* #a8500f burnt amber */
+    --bg: 246 242 232;        /* #f6f2e8 paper */
+    --surface: 251 248 240;   /* #fbf8f0, a shade lighter than the page */
+    --ink: 29 27 22;          /* #1d1b16 */
+    --soft: 74 70 61;         /* #4a463d secondary text */
+    --muted: 111 106 94;      /* #6f6a5e labels and dates */
+    --accent: 122 46 18;      /* #7a2e12 rust, links inside posts */
     --on-accent: 255 250 243;
-    --green: 63 107 42;       /* #3f6b2a forest */
-    --line: 26 34 51;
-
-    --hero-photo-opacity: 0.8;
-
-    /* Soft light from the sides so the paper never reads as flat white */
-    --glow-amber: rgba(242, 166, 90, 0.32);
-    --glow-sky: rgba(111, 155, 220, 0.34);
-    --glow-green: rgba(143, 179, 106, 0.26);
-  }
-
-  .dark {
-    --bg: 15 21 34;           /* #0f1522 dusk */
-    --surface: 23 32 54;      /* #172036 */
-    --ink: 243 233 220;       /* #f3e9dc cloud cream */
-    --muted: 160 170 192;     /* #a0aac0 */
-    --accent: 242 166 90;     /* #f2a65a sunset amber */
-    --on-accent: 26 18 6;
-    --green: 143 179 106;     /* #8fb36a valley green */
-    --line: 243 233 220;
-
-    --hero-photo-opacity: 0.6;
-
-    --glow-amber: rgba(242, 166, 90, 0.17);
-    --glow-sky: rgba(111, 155, 220, 0.24);
-    --glow-green: rgba(143, 179, 106, 0.13);
+    --green: 63 107 42;
+    --line: 29 27 22;
   }
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
   }
 
   body {
     background: rgb(var(--bg));
     color: rgb(var(--ink));
-    font-feature-settings: "ss01", "cv11";
-  }
-
-  /* Colour glows pinned to the viewport edges: amber sunset on the left,
-     sky blue on the right, a little valley green low down. */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -20;
-    pointer-events: none;
-    background:
-      radial-gradient(55rem 45rem at -12% 18%, var(--glow-amber), transparent 65%),
-      radial-gradient(55rem 50rem at 112% 45%, var(--glow-sky), transparent 65%),
-      radial-gradient(45rem 35rem at 20% 110%, var(--glow-green), transparent 65%);
+    font-size: 1.03125rem;
+    line-height: 1.6;
   }
 
   ::selection {
-    background: rgb(var(--accent) / 0.3);
+    background: rgb(var(--ink) / 0.14);
   }
 
   :focus-visible {
-    outline: 2px solid rgb(var(--accent));
-    outline-offset: 3px;
-    border-radius: 6px;
+    outline: 2px solid rgb(var(--ink));
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 }
 
 @layer components {
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[0.95rem] font-medium transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97];
-  }
-  .btn-primary {
-    @apply btn bg-accent text-on-accent hover:bg-accent/90;
-  }
-  .btn-ghost {
-    @apply btn border border-line/20 text-ink hover:border-line/45;
-  }
+  /* Text link: the default way to go anywhere */
   .link {
-    @apply underline decoration-line/25 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
+    @apply underline decoration-line/30 underline-offset-[3px] transition-colors hover:decoration-ink;
+  }
+  /* Small tracked label at the left of each row */
+  .label {
+    @apply text-xs font-normal uppercase tracking-[0.14em] text-muted;
+  }
+  /* The only button style: small and quiet */
+  .btn {
+    @apply inline-flex items-center rounded border border-line/25 bg-surface px-3 py-1 text-sm text-ink transition-colors hover:border-ink disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-line/25;
+  }
+  .pill {
+    @apply inline-block rounded-full border border-line/20 bg-surface px-3 py-0.5 text-[0.8125rem];
   }
 }
 
@@ -98,10 +63,10 @@
   top: 8px;
   left: 8px;
   z-index: 100;
-  padding: 10px 16px;
+  padding: 8px 14px;
   background: rgb(var(--ink));
   color: rgb(var(--bg));
-  border-radius: 9999px;
+  border-radius: 4px;
   font-size: 14px;
   transform: translateY(-200%);
   transition: transform 180ms ease;
@@ -110,39 +75,11 @@
   transform: translateY(0);
 }
 
-/* Hero: one orchestrated moment. The title rises, then the photo surfaces. */
-@keyframes rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes surface {
-  from { opacity: 0; transform: scale(1.04); }
-  to { opacity: var(--hero-photo-opacity); transform: scale(1); }
-}
-.rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.surface { animation: surface 1.8s ease-out 0.5s both; }
-
-/* The hero photo fills the hero from just under the nav: lightly faded at the
-   very top so the nav stays readable, solid behind the title, and dissolved
-   into the background at the bottom. */
-.hero-photo {
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, #000 22%, #000 74%, transparent 100%);
-  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, #000 22%, #000 74%, transparent 100%);
+/* Experience rows open in place; hide the browser's own triangle */
+summary::-webkit-details-marker {
+  display: none;
 }
 
-/* Small tracked labels above sections, as on the reference site */
-.eyebrow {
-  @apply text-xs font-medium uppercase tracking-[0.2em] text-muted;
-}
-
-/* Slow credential strip under the hero */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee { animation: marquee 60s linear infinite; }
-
-/* Respect user's reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
@@ -152,36 +89,34 @@
   }
 }
 
-
-/* Blog posts: Tailwind Typography, recoloured with the site tokens so posts
-   match the rest of the site. */
+/* Blog posts: Tailwind Typography, recoloured with the site tokens. */
 .prose-site {
-  --tw-prose-body: rgb(var(--ink) / 0.86);
+  --tw-prose-body: rgb(var(--ink) / 0.9);
   --tw-prose-headings: rgb(var(--ink));
-  --tw-prose-lead: rgb(var(--muted));
+  --tw-prose-lead: rgb(var(--soft));
   --tw-prose-links: rgb(var(--accent));
   --tw-prose-bold: rgb(var(--ink));
-  --tw-prose-counters: rgb(var(--accent));
-  --tw-prose-bullets: rgb(var(--accent));
-  --tw-prose-hr: rgb(var(--line) / 0.12);
+  --tw-prose-counters: rgb(var(--muted));
+  --tw-prose-bullets: rgb(var(--muted));
+  --tw-prose-hr: rgb(var(--line) / 0.15);
   --tw-prose-quotes: rgb(var(--ink));
-  --tw-prose-quote-borders: rgb(var(--accent));
+  --tw-prose-quote-borders: rgb(var(--line) / 0.4);
   --tw-prose-captions: rgb(var(--muted));
   --tw-prose-code: rgb(var(--ink));
   --tw-prose-pre-code: rgb(var(--ink));
   --tw-prose-pre-bg: rgb(var(--surface));
-  --tw-prose-th-borders: rgb(var(--line) / 0.2);
-  --tw-prose-td-borders: rgb(var(--line) / 0.1);
-  font-size: 1.075rem;
-  line-height: 1.75;
+  --tw-prose-th-borders: rgb(var(--line) / 0.25);
+  --tw-prose-td-borders: rgb(var(--line) / 0.12);
+  font-size: 1.0625rem;
+  line-height: 1.7;
 }
 .prose-site h2 {
-  font-family: "Instrument Serif", ui-serif, Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(1.9rem, 3vw, 2.35rem);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  margin-top: 2.6em;
+  font-family: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  margin-top: 2.2em;
 }
 .prose-site :where(code):not(:where(pre code))::before,
 .prose-site :where(code):not(:where(pre code))::after {
@@ -189,14 +124,14 @@
 }
 .prose-site :where(code):not(:where(pre code)) {
   background: rgb(var(--surface));
-  border: 1px solid rgb(var(--line) / 0.1);
-  border-radius: 6px;
+  border: 1px solid rgb(var(--line) / 0.12);
+  border-radius: 4px;
   padding: 0.1em 0.35em;
   font-weight: 500;
 }
 .prose-site pre {
-  border: 1px solid rgb(var(--line) / 0.1);
-  border-radius: 8px;
+  border: 1px solid rgb(var(--line) / 0.12);
+  border-radius: 4px;
   font-size: 0.9rem;
 }
 .prose-site table {
@@ -204,11 +139,3 @@
   overflow-x: auto;
   font-size: 0.95rem;
 }
-
-
-
-/* Scroll reveal, hover glow and glass cards */
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s cubic-bezier(0.2,0.7,0.2,1), transform 0.8s cubic-bezier(0.2,0.7,0.2,1); }
-.reveal-in { opacity: 1; transform: none; }
-.hero-glow { background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 40%), rgba(242,166,90,0.20), transparent 62%); }
-.glass { background: rgb(var(--bg) / 0.55); border: 1px solid rgb(var(--line) / 0.12); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }

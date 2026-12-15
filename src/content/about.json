@@ -1,200 +1,52 @@
 {
-  "eyebrow": "About",
-  "title": "Not a genius. I just don't leave things *broken.*",
-  "subtitle": "I like understanding how things work, figuring out why they break, and building systems that make them better.",
-  "footnote": "B.Eng. in Software Engineering, graduating April 2027 · Anthropic developer certificates · Deep Learning Specialization",
-  "experienceLabel": "Experience",
   "roles": [
-    {
-      "org": "Xsolla",
-      "role": "AI Developer Intern",
-      "period": "Sep — Nov 2026",
-      "logo": "/logos/xsolla.png",
-      "details": {
-        "context": "GameFarm: a distributed mobile-game automation platform running on real Android devices to collect market and monetization data.",
-        "areas": [
-          "AI agents",
-          "Cloud infrastructure",
-          "Device fleets"
-        ],
-        "did": [
-          "Built GameFarm's core gameplay loop and GCP infrastructure from scratch.",
-          "Replaced screenshot-to-LLM calls with a fast decision model, so each move takes 2 s instead of 10 s.",
-          "Demoed it to Xsolla's CTO, then scaled it from 1 to 72 Android devices across 6 countries, coordinating regional operators and writing the deployment docs for a full handoff.",
-          "Extended the device grid to support 3 new product initiatives: automated webshop generation, goal-oriented mobile QA and cross-region payment benchmarking, while mentoring intern teams."
-        ],
-        "influence": [
-          {
-            "metric": "5× faster",
-            "label": "moves, 10 s → 2 s"
-          },
-          {
-            "metric": "1 → 72 devices",
-            "label": "after the CTO demo"
-          },
-          {
-            "metric": "6 countries",
-            "label": "with regional operators"
-          },
-          {
-            "metric": "3 initiatives",
-            "label": "built on the device grid"
-          }
-        ],
-        "exposed": [
-          "Real Android device fleets",
-          "GCP",
-          "Multi-region operations",
-          "Fast decision models",
-          "Mentoring",
-          "Demos to leadership"
-        ]
-      }
-    },
     {
       "org": "RocketScience.one",
       "role": "Applied AI Engineer (Contract)",
-      "period": "Oct 2026 — now",
-      "logo": "/logos/rocketscience.png",
-      "details": {
-        "context": "A self-hosted, Azure-hosted bilingual (French and English) voice-agent platform built on open-source models.",
-        "areas": [
-          "Voice agents",
-          "Speech",
-          "Fine-tuning"
-        ],
-        "did": [
-          "Built and deployed a self-hosted, Azure-hosted bilingual voice-agent platform supporting French and English, with a cascaded speech-to-text → LLM → text-to-speech architecture on open-source models.",
-          "Fine-tuned the text-to-speech model with LoRA, including training it to speak Québec French."
-        ],
-        "influence": [],
-        "exposed": [
-          "Speech-to-text",
-          "Text-to-speech",
-          "LoRA",
-          "Open-source models",
-          "Self-hosting",
-          "Azure",
-          "Bilingual French/English"
-        ]
-      }
+      "period": "Oct 2026 – now",
+      "context": "A self-hosted, Azure-hosted bilingual (French and English) voice-agent platform built on open-source models.",
+      "did": [
+        "Built and deployed a self-hosted, Azure-hosted bilingual voice-agent platform supporting French and English, with a cascaded speech-to-text → LLM → text-to-speech architecture on open-source models.",
+        "Fine-tuned the text-to-speech model with LoRA, including training it to speak Québec French."
+      ]
+    },
+    {
+      "org": "Xsolla",
+      "role": "AI Developer Intern",
+      "period": "Sep – Nov 2026",
+      "context": "GameFarm: a distributed mobile-game automation platform running on real Android devices to collect market and monetization data.",
+      "did": [
+        "Built GameFarm's core gameplay loop and GCP infrastructure from scratch.",
+        "Replaced screenshot-to-LLM calls with a fast decision model, so each move takes 2 s instead of 10 s.",
+        "Demoed it to Xsolla's CTO, then scaled it from 1 to 72 Android devices across 6 countries, coordinating regional operators and writing the deployment docs for a full handoff.",
+        "Extended the device grid to support 3 new product initiatives: automated webshop generation, goal-oriented mobile QA and cross-region payment benchmarking, while mentoring intern teams."
+      ]
     },
     {
       "org": "Ericsson",
       "role": "Quality Assurance Intern",
-      "period": "Jan — Aug 2026",
-      "logo": "/logos/ericsson.png",
-      "details": {
-        "context": "Cloud-native IAM platform serving 130M+ subscribers across 150+ systems at 36K TPS.",
-        "areas": [
-          "AI tooling",
-          "Test automation",
-          "CI/CD",
-          "Performance"
-        ],
-        "did": [
-          "Automated the reporting for 49-hour stability tests with Claude Skills and MCP integrations across Kubernetes, Jenkins, Grafana and JMeter.",
-          "Consolidated redundant schema-drift checks to speed up release validation.",
-          "Engineered a Newman/Postman CI pipeline that toggles conflicting Kubernetes pod configs for each test suite."
-        ],
-        "influence": [
-          {
-            "metric": "2 days → ~4 hours",
-            "label": "CPU/TPS analysis per stability test"
-          },
-          {
-            "metric": "2 hours → 5 min",
-            "label": "release validation"
-          },
-          {
-            "metric": "~6 hours → <30 min",
-            "label": "API testing per release"
-          }
-        ],
-        "exposed": [
-          "Telecom-scale IAM",
-          "Kubernetes",
-          "Jenkins",
-          "Grafana",
-          "JMeter",
-          "Newman/Postman",
-          "Claude Skills",
-          "MCP"
-        ]
-      }
+      "period": "Jan – Aug 2026",
+      "context": "Cloud-native IAM platform serving 130M+ subscribers across 150+ systems at 36K TPS.",
+      "did": [
+        "Automated the reporting for 49-hour stability tests with Claude Skills and MCP integrations across Kubernetes, Jenkins, Grafana and JMeter.",
+        "Consolidated redundant schema-drift checks to speed up release validation.",
+        "Engineered a Newman/Postman CI pipeline that toggles conflicting Kubernetes pod configs for each test suite."
+      ]
     },
     {
       "org": "Novatek International",
       "role": "Software Developer Intern",
-      "period": "Jan — Aug 2024",
-      "logo": "/logos/novatek.png",
-      "details": {
-        "context": "Rescuing a company's entire code history from a failing legacy version control system.",
-        "areas": [
-          "Migration tooling",
-          "Legacy systems"
-        ],
-        "did": [
-          "Deconstructed the legacy system's 32-bit Java SDK.",
-          "Built an external-merge-sort pipeline on top of it that stayed under a 1.5 GB JVM limit.",
-          "Moved the production code to Git with zero data loss."
-        ],
-        "influence": [
-          {
-            "metric": "20+ years",
-            "label": "of production code moved to Git"
-          },
-          {
-            "metric": "700K+ commits",
-            "label": "migrated"
-          },
-          {
-            "metric": "Zero",
-            "label": "data lost"
-          }
-        ],
-        "exposed": [
-          "Reverse engineering",
-          "32-bit Java SDKs",
-          "External merge sort",
-          "JVM memory limits",
-          "Git"
-        ]
-      }
+      "period": "Jan – Aug 2024",
+      "context": "Rescuing a company's entire code history from a failing legacy version control system.",
+      "did": [
+        "Deconstructed the legacy system's 32-bit Java SDK.",
+        "Built an external-merge-sort pipeline on top of it that stayed under a 1.5 GB JVM limit.",
+        "Moved the production code to Git with zero data loss."
+      ]
     }
   ],
-  "letter": [
-    "I'm a software engineering student at Concordia, graduating in April 2027, and I spend most of my time on AI systems: agents that act on real devices, models adapted to do one job well, and the infrastructure that keeps all of it running after the demo.",
-    "What I actually like is the moment something doesn't work. Finding out why, then fixing it so it stays fixed. A phone farm in six countries, 700K commits pulled out of a dead version control system, a voice agent that speaks Québec French: same habit every time.",
-    "Away from the screen it's bullet chess, ping pong, boxing, cooking, and weekends somewhere with a view. If any of that sounds like your kind of person, say hi."
-  ],
-  "letterHello": "Hey, I'm Adib.",
-  "askLabel": "Ask me about",
-  "ask": [
-    {
-      "q": "72 phones",
-      "a": "GameFarm began on a single phone. After I demoed it to Xsolla's CTO it grew to 72 Android devices across six countries, run with regional operators.",
-      "href": "/#work",
-      "cta": "See GameFarm"
-    },
-    {
-      "q": "700K commits",
-      "a": "I moved 20+ years of production code out of an end-of-life version control system into Git, with zero data loss and a 1.5 GB memory ceiling. I wrote about how.",
-      "href": "/writing/starteam-migration",
-      "cta": "Read the post"
-    },
-    {
-      "q": "Québec French",
-      "a": "I fine-tuned a text-to-speech model with LoRA so a self-hosted voice agent speaks Québec French, all on open-source models.",
-      "href": "/#experience",
-      "cta": "See the role"
-    },
-    {
-      "q": "Chess",
-      "a": "I peaked at 2000 on Lichess. I play 3+0 and 1+0 because I love flagging my opponents on time, on purpose. I like dragging them into deep, sharp, technical lines where every move has to be exact: a Sicilian as Black, the King's Gambit as White. Come lose a game to me.",
-      "href": "https://lichess.org/?user=AdibAkkari#friend",
-      "cta": "Challenge me",
-      "external": true
-    }
+  "education": [
+    "B.Eng. in Software Engineering, graduating April 2027",
+    "Anthropic developer certificates · Deep Learning Specialization"
   ]
 }

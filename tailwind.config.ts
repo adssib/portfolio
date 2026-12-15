@@ -4,7 +4,6 @@ import typography from "@tailwindcss/typography";
 const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 
 const config: Config = {
-  darkMode: ["class"],
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
@@ -12,6 +11,7 @@ const config: Config = {
         bg: token("bg"),
         surface: token("surface"),
         ink: token("ink"),
+        soft: token("soft"),
         muted: token("muted"),
         accent: token("accent"),
         "on-accent": token("on-accent"),
@@ -19,12 +19,12 @@ const config: Config = {
         line: token("line"),
       },
       fontFamily: {
-        serif: ['"Instrument Serif"', "ui-serif", "Georgia", "serif"],
-        hand: ["Caveat", "cursive"],
-        sans: ['"Instrument Sans Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ['"Source Serif 4 Variable"', "ui-serif", "Georgia", "serif"],
+        sans: ['"Source Sans 3 Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
       },
       maxWidth: {
-        page: "90rem",
+        // 800px of content plus the 20px gutters
+        page: "52.5rem",
       },
     },
   },
