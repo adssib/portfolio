@@ -44,8 +44,8 @@ export default function PostPage({ params }: { params: { slug: string } }) {
       <Nav />
       <main id="main">
         <Page>
-          <article className="pb-20 pt-12">
-            <Link href="/writing" className="link text-[0.90625rem] text-muted">
+          <article className="pb-16 pt-8 md:pb-20 md:pt-12">
+            <Link href="/writing" className="link inline-block py-1 text-[0.90625rem] text-muted">
               ← All writing
             </Link>
 

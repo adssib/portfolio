@@ -22,12 +22,23 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Page>
-          <div className="grid grid-cols-[minmax(0,1fr)_6rem] items-start gap-6 pb-14 pt-16 md:gap-14 md:pt-[4.5rem]">
-            <div>
-              <h1 className="max-w-[18ch] font-serif text-[1.75rem] font-semibold leading-[1.18] tracking-[-0.012em] md:text-[2.125rem]">
-                {profile.tagline}
-              </h1>
-              <p className="mt-3.5 max-w-[54ch]">
+          {/* On phones the photo sits beside the headline only, and the text below uses the full width. */}
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-6 pb-10 pt-10 md:gap-x-14 md:pb-14 md:pt-[4.5rem]">
+            <h1 className="max-w-[18ch] font-serif text-[1.75rem] font-semibold leading-[1.18] tracking-[-0.012em] md:text-[2.125rem]">
+              {profile.tagline}
+            </h1>
+            {/* The source photo is a wide shot; this window crops it to the face. */}
+            <div className="h-[5.625rem] w-[4.5rem] overflow-hidden rounded-[3px] md:row-span-2 md:h-[7.5rem] md:w-24">
+              <img
+                src={asset(profile.photo.src)}
+                alt={profile.photo.alt}
+                width={150}
+                height={188}
+                className="-ml-[34.4%] -mt-[25%] block h-auto w-[156.25%] max-w-none"
+              />
+            </div>
+            <div className="col-span-2 md:col-span-1">
+              <p className="mt-4 max-w-[54ch] md:mt-3.5">
                 I&apos;m an AI developer in Canada, currently the founding AI engineer at{" "}
                 <a href="https://knolt.ca" target="_blank" rel="noopener noreferrer" className="link">
                   Knolt
@@ -35,16 +46,6 @@ export default function Home() {
                 . Before that I worked on agents at Xsolla and on test automation at Ericsson.
               </p>
               <p className="pill mt-4">Open to new-grad roles</p>
-            </div>
-            {/* The source photo is a wide shot; this window crops it to the face. */}
-            <div className="h-[7.5rem] w-24 overflow-hidden rounded-[3px]">
-              <img
-                src={asset(profile.photo.src)}
-                alt={profile.photo.alt}
-                width={150}
-                height={188}
-                className="-ml-[33px] -mt-6 block w-[150px] max-w-none"
-              />
             </div>
           </div>
 
@@ -71,7 +72,7 @@ export default function Home() {
               {about.roles.map((r) => (
                 <li key={r.org}>
                   <details className="group">
-                    <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] gap-x-5 md:grid-cols-[11.875rem_minmax(0,1fr)_auto]">
+                    <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] gap-x-5 py-1 md:py-0 md:grid-cols-[11.875rem_minmax(0,1fr)_auto]">
                       <span className="font-semibold decoration-line/30 underline-offset-[3px] group-hover:underline">{r.org}</span>
                       <span className="order-3 col-span-2 text-soft md:order-none md:col-span-1">{r.role}</span>
                       <span className="pt-0.5 text-sm text-muted">
@@ -151,7 +152,7 @@ export default function Home() {
               </a>
               <CopyEmail email={profile.email} />
             </p>
-            <ul className="mt-5 grid max-w-sm gap-1.5">
+            <ul className="mt-5 grid max-w-sm gap-2.5 md:gap-1.5">
               {contact.rows.map((r) => (
                 <li key={r.label} className="grid grid-cols-[7rem_minmax(0,1fr)]">
                   <span className="text-soft">{r.label}</span>
